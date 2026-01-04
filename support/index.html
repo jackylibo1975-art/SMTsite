@@ -1,0 +1,488 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="专业的SMT设备技术支持，提供技术文档、常见问题解答和24/7在线支持">
+    <title>SMT设备技术支持 - 公司名</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* 技术支持页面特有样式 */
+        .page-header {
+            background-color: #f9f9f9;
+            padding: 100px 0 40px;
+            text-align: center;
+        }
+
+        .page-header h1 {
+            font-size: 36px;
+            color: #005A9C;
+            margin-bottom: 10px;
+        }
+
+        .page-header p {
+            color: #666;
+            font-size: 16px;
+        }
+
+        /* 支持服务 */
+        .support-services {
+            padding: 60px 0;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .service-item {
+            text-align: center;
+            padding: 40px 20px;
+            background-color: #fff;
+            border-radius: 10px;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+        }
+
+        .service-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+
+        .service-icon {
+            width: 80px;
+            height: 80px;
+            background-color: #005A9C;
+            border-radius: 50%;
+            margin: 0 auto 25px;
+        }
+
+        .service-item h3 {
+            font-size: 20px;
+            margin-bottom: 15px;
+            color: #005A9C;
+        }
+
+        .service-item p {
+            color: #666;
+            line-height: 1.7;
+        }
+
+        /* 技术文档 */
+        .technical-docs {
+            padding: 60px 0;
+            background-color: #f9f9f9;
+        }
+
+        .technical-docs h2 {
+            text-align: center;
+            font-size: 28px;
+            color: #005A9C;
+            margin-bottom: 50px;
+        }
+
+        .docs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .doc-item {
+            background-color: #fff;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            transition: all 0.3s;
+        }
+
+        .doc-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .doc-item h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .doc-item p {
+            color: #666;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .doc-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            font-size: 12px;
+            color: #999;
+        }
+
+        .doc-download {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #005A9C;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 500;
+            transition: background-color 0.3s;
+        }
+
+        .doc-download:hover {
+            background-color: #003d66;
+        }
+
+        /* 常见问题 */
+        .faq-section {
+            padding: 60px 0;
+        }
+
+        .faq-section h2 {
+            text-align: center;
+            font-size: 28px;
+            color: #005A9C;
+            margin-bottom: 50px;
+        }
+
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            border-bottom: 1px solid #eee;
+        }
+
+        .faq-question {
+            padding: 20px;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: 500;
+            color: #333;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background-color 0.3s;
+        }
+
+        .faq-question:hover {
+            background-color: #f9f9f9;
+        }
+
+        .faq-question:after {
+            content: '+';
+            font-size: 24px;
+            transition: transform 0.3s;
+        }
+
+        .faq-answer {
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s, padding 0.3s;
+            color: #666;
+            line-height: 1.7;
+        }
+
+        .faq-question.active:after {
+            transform: rotate(45deg);
+        }
+
+        .faq-question.active + .faq-answer {
+            max-height: 200px;
+            padding: 20px;
+        }
+
+        /* 联系支持 */
+        .contact-support {
+            padding: 60px 0;
+            background-color: #f9f9f9;
+        }
+
+        .contact-support h2 {
+            text-align: center;
+            font-size: 28px;
+            color: #005A9C;
+            margin-bottom: 50px;
+        }
+
+        .support-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: #fff;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #333;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: #005A9C;
+            outline: none;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        .submit-btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            background-color: #005A9C;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            font-size: 18px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .submit-btn:hover {
+            background-color: #003d66;
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="logo">
+                <a href="../index.html">SMT Equipment</a>
+            </div>
+            <div class="nav-menu">
+                <ul>
+                    <li><a href="../index.html">首页</a></li>
+                    <li><a href="../products/index.html">产品中心</a></li>
+                    <li><a href="../solutions/index.html">解决方案</a></li>
+                    <li><a href="../cases/index.html">案例展示</a></li>
+                    <li><a href="../support/index.html" class="active">技术支持</a></li>
+                    <li><a href="../about/index.html">关于我们</a></li>
+                    <li><a href="../contact/index.html">联系我们</a></li>
+                </ul>
+            </div>
+            <div class="language-switch">
+                <a href="#">EN</a>
+                <a href="#" class="active">中文</a>
+            </div>
+            <button class="mobile-menu-btn">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </nav>
+    </header>
+
+    <!-- 页面标题 -->
+    <section class="page-header">
+        <div class="container">
+            <h1>技术支持</h1>
+            <p>专业的SMT设备技术支持，提供技术文档、常见问题解答和24/7在线支持</p>
+        </div>
+    </section>
+
+    <!-- 支持服务 -->
+    <section class="support-services">
+        <div class="container">
+            <h2>我们的支持服务</h2>
+            <div class="services-grid">
+                <div class="service-item">
+                    <div class="service-icon"></div>
+                    <h3>24/7技术支持</h3>
+                    <p>我们的技术支持团队全天候为您提供帮助，解决设备运行中的任何问题。</p>
+                </div>
+                <div class="service-item">
+                    <div class="service-icon"></div>
+                    <h3>设备安装调试</h3>
+                    <p>专业工程师上门为您安装调试设备，确保设备正常运行。</p>
+                </div>
+                <div class="service-item">
+                    <div class="service-icon"></div>
+                    <h3>定期维护保养</h3>
+                    <p>提供全面的设备维护保养服务，延长设备使用寿命，保证生产效率。</p>
+                </div>
+                <div class="service-item">
+                    <div class="service-icon"></div>
+                    <h3>技术培训</h3>
+                    <p>为您的员工提供专业的设备操作和维护培训，提高生产效率。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 技术文档 -->
+    <section class="technical-docs">
+        <div class="container">
+            <h2>技术文档</h2>
+            <div class="docs-grid">
+                <div class="doc-item">
+                    <h3>SMT设备操作手册</h3>
+                    <p>详细介绍SMT设备的操作流程和注意事项，帮助您快速掌握设备使用方法。</p>
+                    <div class="doc-meta">
+                        <span>PDF | 2.5MB</span>
+                        <span>2024-01-01</span>
+                    </div>
+                    <a href="#" class="doc-download">下载</a>
+                </div>
+                <div class="doc-item">
+                    <h3>设备维护保养指南</h3>
+                    <p>提供设备的日常维护保养方法和周期，确保设备长期稳定运行。</p>
+                    <div class="doc-meta">
+                        <span>PDF | 1.8MB</span>
+                        <span>2024-01-01</span>
+                    </div>
+                    <a href="#" class="doc-download">下载</a>
+                </div>
+                <div class="doc-item">
+                    <h3>常见故障排查手册</h3>
+                    <p>详细介绍设备常见故障的排查方法和解决方案，帮助您快速解决问题。</p>
+                    <div class="doc-meta">
+                        <span>PDF | 1.2MB</span>
+                        <span>2024-01-01</span>
+                    </div>
+                    <a href="#" class="doc-download">下载</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 常见问题 -->
+    <section class="faq-section">
+        <div class="container">
+            <h2>常见问题</h2>
+            <div class="faq-container">
+                <div class="faq-item">
+                    <div class="faq-question">如何选择适合我的SMT设备？</div>
+                    <div class="faq-answer">选择SMT设备需要考虑多个因素，包括您的生产需求、预算、场地空间等。我们的销售团队会根据您的具体情况，为您推荐最适合的设备解决方案。</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">设备的安装调试需要多长时间？</div>
+                    <div class="faq-answer">设备的安装调试时间取决于设备的类型和复杂程度。一般来说，标准设备的安装调试需要3-5个工作日，复杂设备可能需要更长时间。我们的工程师会在现场全程指导，确保设备尽快投入使用。</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">如何申请技术支持？</div>
+                    <div class="faq-answer">您可以通过以下方式申请技术支持：1) 拨打我们的技术支持热线；2) 发送电子邮件至技术支持邮箱；3) 在线填写技术支持申请表。我们的技术支持团队会在第一时间为您提供解决方案。</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">如何安排设备的定期维护？</div>
+                    <div class="faq-answer">我们建议用户按照设备维护保养手册中的要求进行定期维护，包括日常维护、周维护、月维护和年度维护。您可以联系我们的技术支持团队，我们将为您制定详细的维护计划，并安排技术工程师上门服务。</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">设备的使用寿命是多久？</div>
+                    <div class="faq-answer">我们的设备设计使用寿命为10-15年，实际使用寿命取决于使用频率、维护情况和工作环境等因素。通过定期维护和正确操作，可以有效延长设备的使用寿命。</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 联系支持 -->
+    <section class="contact-support">
+        <div class="container">
+            <h2>联系支持</h2>
+            <form class="support-form">
+                <div class="form-group">
+                    <label for="name">姓名</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">邮箱</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">电话</label>
+                    <input type="tel" id="phone" name="phone" required>
+                </div>
+                <div class="form-group">
+                    <label for="subject">主题</label>
+                    <input type="text" id="subject" name="subject" required>
+                </div>
+                <div class="form-group">
+                    <label for="message">问题描述</label>
+                    <textarea id="message" name="message" required></textarea>
+                </div>
+                <button type="submit" class="submit-btn">提交请求</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>联系我们</h3>
+                    <p>电话：+86-123-4567890</p>
+                    <p>邮箱：info@smtequipment.com</p>
+                    <p>地址：中国上海市浦东新区科技园</p>
+                </div>
+                <div class="footer-section">
+                    <h3>快速链接</h3>
+                    <ul>
+                        <li><a href="../index.html">首页</a></li>
+                        <li><a href="../products/index.html">产品中心</a></li>
+                        <li><a href="../solutions/index.html">解决方案</a></li>
+                        <li><a href="../cases/index.html">案例展示</a></li>
+                        <li><a href="../support/index.html">技术支持</a></li>
+                        <li><a href="../about/index.html">关于我们</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>关注我们</h3>
+                    <div class="social-links">
+                        <a href="#">微信</a>
+                        <a href="#">LinkedIn</a>
+                        <a href="#">YouTube</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 SMT Equipment Company. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/script.js"></script>
+    <script>
+        // FAQ折叠功能
+        document.addEventListener('DOMContentLoaded', function() {
+            const faqQuestions = document.querySelectorAll('.faq-question');
+
+            faqQuestions.forEach(question => {
+                question.addEventListener('click', function() {
+                    this.classList.toggle('active');
+                });
+            });
+        });
+    </script>
+</body>
+</html>

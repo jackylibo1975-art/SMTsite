@@ -1,0 +1,544 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SMT设备供应商公司简介，15年行业经验，专业的技术团队和完善的生产设施">
+    <title>关于我们 - SMT设备供应商</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* 关于我们页面特有样式 */
+        .page-header {
+            background-color: #f9f9f9;
+            padding: 100px 0 40px;
+            text-align: center;
+        }
+
+        .page-header h1 {
+            font-size: 36px;
+            color: #005A9C;
+            margin-bottom: 10px;
+        }
+
+        .page-header p {
+            color: #666;
+            font-size: 16px;
+        }
+
+        /* 公司简介 */
+        .company-intro {
+            padding: 60px 0;
+        }
+
+        .intro-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .intro-text h2 {
+            font-size: 28px;
+            color: #005A9C;
+            margin-bottom: 20px;
+        }
+
+        .intro-text p {
+            margin-bottom: 20px;
+            line-height: 1.8;
+            color: #555;
+        }
+
+        .intro-image img {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        /* 发展历程 */
+        .timeline-section {
+            padding: 60px 0;
+            background-color: #f9f9f9;
+        }
+
+        .timeline-section h2 {
+            text-align: center;
+            font-size: 28px;
+            color: #005A9C;
+            margin-bottom: 50px;
+        }
+
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 6px;
+            background-color: #005A9C;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -3px;
+        }
+
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            background-color: inherit;
+            width: 50%;
+        }
+
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 25px;
+            height: 25px;
+            right: -17px;
+            background-color: white;
+            border: 4px solid #005A9C;
+            top: 15px;
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        .left {
+            left: 0;
+        }
+
+        .right {
+            left: 50%;
+        }
+
+        .left::before {
+            content: "";
+            height: 0;
+            position: absolute;
+            top: 22px;
+            width: 0;
+            z-index: 1;
+            right: 30px;
+            border: medium solid #fff;
+            border-width: 10px 0 10px 10px;
+            border-color: transparent transparent transparent #fff;
+        }
+
+        .right::before {
+            content: "";
+            height: 0;
+            position: absolute;
+            top: 22px;
+            width: 0;
+            z-index: 1;
+            left: 30px;
+            border: medium solid #fff;
+            border-width: 10px 10px 10px 0;
+            border-color: transparent #fff transparent transparent;
+        }
+
+        .right::after {
+            left: -16px;
+        }
+
+        .timeline-content {
+            padding: 20px 30px;
+            background-color: white;
+            position: relative;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .timeline-year {
+            font-weight: 700;
+            color: #005A9C;
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        /* 资质认证 */
+        .certifications {
+            padding: 60px 0;
+        }
+
+        .certifications h2 {
+            text-align: center;
+            font-size: 28px;
+            color: #005A9C;
+            margin-bottom: 50px;
+        }
+
+        .cert-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+        }
+
+        .cert-item {
+            background-color: #fff;
+            padding: 30px;
+            text-align: center;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+
+        .cert-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .cert-logo {
+            height: 80px;
+            margin-bottom: 20px;
+            background-color: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 5px;
+        }
+
+        .cert-item h3 {
+            font-size: 16px;
+            color: #333;
+        }
+
+        /* 团队介绍 */
+        .team-section {
+            padding: 60px 0;
+            background-color: #f9f9f9;
+        }
+
+        .team-section h2 {
+            text-align: center;
+            font-size: 28px;
+            color: #005A9C;
+            margin-bottom: 50px;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .team-member {
+            background-color: #fff;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            text-align: center;
+        }
+
+        .member-photo {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .member-info {
+            padding: 20px;
+        }
+
+        .member-info h3 {
+            font-size: 18px;
+            color: #005A9C;
+            margin-bottom: 5px;
+        }
+
+        .member-info .position {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        /* 工厂展示 */
+        .factory-section {
+            padding: 60px 0;
+        }
+
+        .factory-section h2 {
+            text-align: center;
+            font-size: 28px;
+            color: #005A9C;
+            margin-bottom: 50px;
+        }
+
+        .factory-content {
+            text-align: center;
+        }
+
+        .factory-video {
+            width: 100%;
+            max-width: 800px;
+            height: 450px;
+            border-radius: 10px;
+            margin: 0 auto 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .intro-content {
+                grid-template-columns: 1fr;
+            }
+
+            .timeline::after {
+                left: 31px;
+            }
+
+            .timeline-item {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+
+            .timeline-item::before {
+                left: 60px;
+                border: medium solid white;
+                border-width: 10px 10px 10px 0;
+                border-color: transparent white transparent transparent;
+            }
+
+            .left::after, .right::after {
+                left: 15px;
+            }
+
+            .right {
+                left: 0%;
+            }
+
+            .factory-video {
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="logo">
+                <a href="../index.html">SMT Equipment</a>
+            </div>
+            <div class="nav-menu">
+                <ul>
+                    <li><a href="../index.html">首页</a></li>
+                    <li><a href="../products/index.html">产品中心</a></li>
+                    <li><a href="../solutions/index.html">解决方案</a></li>
+                    <li><a href="../cases/index.html">案例展示</a></li>
+                    <li><a href="../support/index.html">技术支持</a></li>
+                    <li><a href="../about/index.html" class="active">关于我们</a></li>
+                    <li><a href="../contact/index.html">联系我们</a></li>
+                </ul>
+            </div>
+            <div class="language-switch">
+                <a href="#">EN</a>
+                <a href="#" class="active">中文</a>
+            </div>
+            <button class="mobile-menu-btn">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </nav>
+    </header>
+
+    <!-- 页面头部 -->
+    <section class="page-header">
+        <div class="container">
+            <h1>关于我们</h1>
+            <p>15年SMT设备行业经验，专业的技术团队和完善的生产设施</p>
+        </div>
+    </section>
+
+    <!-- 公司简介 -->
+    <section class="company-intro">
+        <div class="container">
+            <div class="intro-content">
+                <div class="intro-text">
+                    <h2>公司简介</h2>
+                    <p>我们是一家专业从事SMT（表面贴装技术）设备研发、生产和销售的高新技术企业，成立于2009年，总部位于中国上海市浦东新区科技园区。</p>
+                    <p>公司拥有15年的行业经验，100+项核心技术专利，产品涵盖贴片机、焊接设备、检测系统和物料处理设备等完整的SMT生产线解决方案。</p>
+                    <p>我们的产品已出口到全球100多个国家和地区，服务于汽车电子、医疗设备、消费电子、工业自动化和通信设备等多个行业的客户。</p>
+                    <p>公司始终坚持"技术创新、质量第一、客户至上"的经营理念，致力于为客户提供最优质的产品和服务，助力电子制造企业提升生产效率和产品质量。</p>
+                </div>
+                <div class="intro-image">
+                    <img src="../images/company-building.jpg" alt="公司大楼">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 发展历程 -->
+    <section class="timeline-section">
+        <div class="container">
+            <h2>发展历程</h2>
+            <div class="timeline">
+                <div class="timeline-item left">
+                    <div class="timeline-content">
+                        <div class="timeline-year">2009年</div>
+                        <p>公司成立，专注于SMT设备研发和生产</p>
+                    </div>
+                </div>
+                <div class="timeline-item right">
+                    <div class="timeline-content">
+                        <div class="timeline-year">2012年</div>
+                        <p>第一条贴片机生产线正式投产，产品开始出口海外</p>
+                    </div>
+                </div>
+                <div class="timeline-item left">
+                    <div class="timeline-content">
+                        <div class="timeline-year">2015年</div>
+                        <p>获得国家级高新技术企业认证，拥有专利50+项</p>
+                    </div>
+                </div>
+                <div class="timeline-item right">
+                    <div class="timeline-content">
+                        <div class="timeline-year">2018年</div>
+                        <p>新工厂建成投产，年产能达到500台套</p>
+                    </div>
+                </div>
+                <div class="timeline-item left">
+                    <div class="timeline-content">
+                        <div class="timeline-year">2021年</div>
+                        <p>产品出口到全球80多个国家和地区，年销售额突破10亿元</p>
+                    </div>
+                </div>
+                <div class="timeline-item right">
+                    <div class="timeline-content">
+                        <div class="timeline-year">2024年</div>
+                        <p>推出新一代智能SMT生产线，获得行业多项大奖</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 资质认证 -->
+    <section class="certifications">
+        <div class="container">
+            <h2>资质认证</h2>
+            <div class="cert-grid">
+                <div class="cert-item">
+                    <div class="cert-logo">ISO 9001</div>
+                    <h3>ISO 9001质量管理体系认证</h3>
+                </div>
+                <div class="cert-item">
+                    <div class="cert-logo">ISO 14001</div>
+                    <h3>ISO 14001环境管理体系认证</h3>
+                </div>
+                <div class="cert-item">
+                    <div class="cert-logo">CE</div>
+                    <h3>欧盟CE认证</h3>
+                </div>
+                <div class="cert-item">
+                    <div class="cert-logo">ROHS</div>
+                    <h3>ROHS环保认证</h3>
+                </div>
+                <div class="cert-item">
+                    <div class="cert-logo">高新技术企业</div>
+                    <h3>国家级高新技术企业</h3>
+                </div>
+                <div class="cert-item">
+                    <div class="cert-logo">专利证书</div>
+                    <h3>100+项技术专利</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 团队介绍 -->
+    <section class="team-section">
+        <div class="container">
+            <h2>核心团队</h2>
+            <div class="team-grid">
+                <div class="team-member">
+                    <img src="../images/team-leader.jpg" alt="团队领导" class="member-photo">
+                    <div class="member-info">
+                        <h3>张三</h3>
+                        <div class="position">创始人 & CEO</div>
+                        <p>20年SMT行业经验，曾在国际知名SMT设备企业担任高级管理职务</p>
+                    </div>
+                </div>
+                <div class="team-member">
+                    <img src="../images/team-cto.jpg" alt="技术总监" class="member-photo">
+                    <div class="member-info">
+                        <h3>李四</h3>
+                        <div class="position">技术总监</div>
+                        <p>15年SMT设备研发经验，领导开发了公司多款核心产品</p>
+                    </div>
+                </div>
+                <div class="team-member">
+                    <img src="../images/team-cmo.jpg" alt="营销总监" class="member-photo">
+                    <div class="member-info">
+                        <h3>王五</h3>
+                        <div class="position">营销总监</div>
+                        <p>12年国际市场营销经验，负责公司全球市场拓展</p>
+                    </div>
+                </div>
+                <div class="team-member">
+                    <img src="../images/team-coo.jpg" alt="运营总监" class="member-photo">
+                    <div class="member-info">
+                        <h3>赵六</h3>
+                        <div class="position">运营总监</div>
+                        <p>10年生产运营管理经验，负责公司生产和供应链管理</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 工厂展示 -->
+    <section class="factory-section">
+        <div class="container">
+            <h2>工厂展示</h2>
+            <div class="factory-content">
+                <iframe class="factory-video" src="https://www.youtube.com/embed/dQw4w9WgXcQ" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                <p>我们拥有现代化的生产车间和先进的生产设备，采用严格的质量管理体系，确保每一台产品都符合最高标准。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>联系我们</h3>
+                    <p>电话：+86-123-4567890</p>
+                    <p>邮箱：info@smtequipment.com</p>
+                    <p>地址：中国上海市浦东新区科技园区</p>
+                </div>
+                <div class="footer-section">
+                    <h3>快速链接</h3>
+                    <ul>
+                        <li><a href="../index.html">首页</a></li>
+                        <li><a href="../products/index.html">产品中心</a></li>
+                        <li><a href="../cases/index.html">案例展示</a></li>
+                        <li><a href="../about/index.html">关于我们</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>关注我们</h3>
+                    <div class="social-links">
+                        <a href="#">微信</a>
+                        <a href="#">LinkedIn</a>
+                        <a href="#">YouTube</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 SMT Equipment Company. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="../js/script.js"></script>
+</body>
+</html>
+

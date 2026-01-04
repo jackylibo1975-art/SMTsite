@@ -1,0 +1,323 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SMT设备解决方案成功案例，覆盖汽车电子、医疗设备、消费电子等多个行业">
+    <title>SMT设备案例展示 - 公司名</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* 案例页面特有样式 */
+        .page-header {
+            background-color: #f9f9f9;
+            padding: 100px 0 40px;
+            text-align: center;
+        }
+
+        .page-header h1 {
+            font-size: 36px;
+            color: #005A9C;
+            margin-bottom: 10px;
+        }
+
+        .page-header p {
+            color: #666;
+            font-size: 16px;
+        }
+
+        .cases-section {
+            padding: 60px 0;
+        }
+
+        .filter-buttons {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .filter-btn {
+            display: inline-block;
+            padding: 10px 20px;
+            margin: 0 10px 10px 0;
+            background-color: #fff;
+            border: 1px solid #e0e0e0;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background-color: #005A9C;
+            color: #fff;
+            border-color: #005A9C;
+        }
+
+        .cases-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .case-card {
+            background-color: #fff;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .case-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .case-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .case-info {
+            padding: 20px;
+        }
+
+        .case-category {
+            display: inline-block;
+            padding: 5px 10px;
+            background-color: #005A9C;
+            color: #fff;
+            font-size: 12px;
+            border-radius: 3px;
+            margin-bottom: 10px;
+        }
+
+        .case-info h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .case-info p {
+            color: #666;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .case-more {
+            display: inline-block;
+            color: #005A9C;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .case-more:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="logo">
+                <a href="../index.html">SMT Equipment</a>
+            </div>
+            <div class="nav-menu">
+                <ul>
+                    <li><a href="../index.html">首页</a></li>
+                    <li><a href="../products/index.html">产品中心</a></li>
+                    <li><a href="../solutions/index.html">解决方案</a></li>
+                    <li><a href="../cases/index.html" class="active">案例展示</a></li>
+                    <li><a href="../support/index.html">技术支持</a></li>
+                    <li><a href="../about/index.html">关于我们</a></li>
+                    <li><a href="../contact/index.html">联系我们</a></li>
+                </ul>
+            </div>
+            <div class="language-switch">
+                <a href="#">EN</a>
+                <a href="#" class="active">中文</a>
+            </div>
+            <button class="mobile-menu-btn">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </nav>
+    </header>
+
+    <!-- 页面头部 -->
+    <section class="page-header">
+        <div class="container">
+            <h1>成功案例展示</h1>
+            <p>覆盖多个行业的SMT设备解决方案，助力客户提升生产效率</p>
+        </div>
+    </section>
+
+    <!-- 案例展示 -->
+    <section class="cases-section">
+        <div class="container">
+            <!-- 行业分类筛选 -->
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-category="all">全部行业</button>
+                <button class="filter-btn" data-category="automotive">汽车电子</button>
+                <button class="filter-btn" data-category="medical">医疗设备</button>
+                <button class="filter-btn" data-category="consumer">消费电子</button>
+                <button class="filter-btn" data-category="industrial">工业自动化</button>
+                <button class="filter-btn" data-category="telecom">通信设备</button>
+            </div>
+
+            <!-- 案例网格 -->
+            <div class="cases-grid">
+                <!-- 汽车电子案例 -->
+                <div class="case-card" data-category="automotive">
+                    <img src="../images/case-automotive1.jpg" alt="汽车电子SMT解决方案">
+                    <div class="case-info">
+                        <span class="case-category">汽车电子</span>
+                        <h3>汽车电子控制系统生产线</h3>
+                        <p>为某知名汽车电子制造商提供完整的SMT生产线解决方案，提升生产效率30%，降低不良率25%。</p>
+                        <a href="#" class="case-more">查看详情 </a>
+                    </div>
+                </div>
+
+                <div class="case-card" data-category="automotive">
+                    <img src="../images/case-automotive2.jpg" alt="汽车传感器SMT生产线">
+                    <div class="case-info">
+                        <span class="case-category">汽车电子</span>
+                        <h3>汽车传感器SMT生产线</h3>
+                        <p>针对汽车传感器的高精度要求，提供定制化SMT设备配置，确保产品质量稳定性。</p>
+                        <a href="#" class="case-more">查看详情 </a>
+                    </div>
+                </div>
+
+                <!-- 医疗设备案例 -->
+                <div class="case-card" data-category="medical">
+                    <img src="../images/case-medical1.jpg" alt="医疗设备SMT解决方案">
+                    <div class="case-info">
+                        <span class="case-category">医疗设备</span>
+                        <h3>医疗监护设备SMT生产线</h3>
+                        <p>为医疗设备制造商提供符合ISO 13485标准的SMT生产设备，确保产品安全性和可靠性。</p>
+                        <a href="#" class="case-more">查看详情 </a>
+                    </div>
+                </div>
+
+                <div class="case-card" data-category="medical">
+                    <img src="../images/case-medical2.jpg" alt="医疗电子SMT解决方案">
+                    <div class="case-info">
+                        <span class="case-category">医疗设备</span>
+                        <h3>便携式医疗电子设备生产线</h3>
+                        <p>针对小型医疗电子设备的生产需求，提供紧凑高效的SMT生产线配置。</p>
+                        <a href="#" class="case-more">查看详情 </a>
+                    </div>
+                </div>
+
+                <!-- 消费电子案例 -->
+                <div class="case-card" data-category="consumer">
+                    <img src="../images/case-consumer1.jpg" alt="消费电子SMT解决方案">
+                    <div class="case-info">
+                        <span class="case-category">消费电子</span>
+                        <h3>智能手机零部件生产线</h3>
+                        <p>为智能手机制造商提供高速SMT贴装设备，满足大规模生产需求，提升产能50%。</p>
+                        <a href="#" class="case-more">查看详情 </a>
+                    </div>
+                </div>
+
+                <div class="case-card" data-category="consumer">
+                    <img src="../images/case-consumer2.jpg" alt="智能穿戴设备SMT生产线">
+                    <div class="case-info">
+                        <span class="case-category">消费电子</span>
+                        <h3>智能穿戴设备SMT生产线</h3>
+                        <p>针对智能手表、手环等小型设备，提供高精度SMT贴装和检测设备。</p>
+                        <a href="#" class="case-more">查看详情 </a>
+                    </div>
+                </div>
+
+                <!-- 工业自动化案例 -->
+                <div class="case-card" data-category="industrial">
+                    <img src="../images/case-industrial1.jpg" alt="工业自动化SMT解决方案">
+                    <div class="case-info">
+                        <span class="case-category">工业自动化</span>
+                        <h3>工业控制器SMT生产线</h3>
+                        <p>为工业自动化设备制造商提供高可靠性SMT生产线，确保产品在恶劣环境下稳定运行。</p>
+                        <a href="#" class="case-more">查看详情 </a>
+                    </div>
+                </div>
+
+                <!-- 通信设备案例 -->
+                <div class="case-card" data-category="telecom">
+                    <img src="../images/case-telecom1.jpg" alt="通信设备SMT解决方案">
+                    <div class="case-info">
+                        <span class="case-category">通信设备</span>
+                        <h3>5G通信设备SMT生产线</h3>
+                        <p>针对5G通信设备的高密度PCB板，提供高精度、高速的SMT贴装解决方案。</p>
+                        <a href="#" class="case-more">查看详情 </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>联系我们</h3>
+                    <p>电话：+86-123-4567890</p>
+                    <p>邮箱：info@smtequipment.com</p>
+                    <p>地址：中国上海市浦东新区科技园区</p>
+                </div>
+                <div class="footer-section">
+                    <h3>快速链接</h3>
+                    <ul>
+                        <li><a href="../index.html">首页</a></li>
+                        <li><a href="../products/index.html">产品中心</a></li>
+                        <li><a href="../cases/index.html">案例展示</a></li>
+                        <li><a href="../about/index.html">关于我们</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>关注我们</h3>
+                    <div class="social-links">
+                        <a href="#">微信</a>
+                        <a href="#">LinkedIn</a>
+                        <a href="#">YouTube</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 SMT Equipment Company. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="../js/script.js"></script>
+    <script>
+        // 案例分类筛选
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const caseCards = document.querySelectorAll('.case-card');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // 移除所有按钮的active类
+                filterBtns.forEach(b => b.classList.remove('active'));
+                // 为当前按钮添加active类
+                btn.classList.add('active');
+
+                const category = btn.getAttribute('data-category');
+
+                caseCards.forEach(card => {
+                    if (category === 'all' || card.getAttribute('data-category') === category) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
+
